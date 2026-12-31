@@ -18,16 +18,47 @@
 <section class="bottom"><button class="action" onclick="setPlace('home')">＋ Set Home</button><button class="action" onclick="setPlace('work')">＋ Set Work</button><button class="action" onclick="refreshWeather()">↻ Refresh Weather</button></section>
 <div class="foot">DriveOS prototype · Keep the iPad mounted securely and use controls only when parked.</div>
 </main>
+<div id="placeDialog" style="display:none;position:fixed;inset:0;background:#000b;z-index:20;align-items:center;justify-content:center;padding:20px">
+  <div style="width:min(420px,100%);background:#172436;border:1px solid #344a64;border-radius:18px;padding:20px;box-shadow:0 20px 60px #0009">
+    <h2 id="dialogTitle" style="margin:0 0 12px;font-size:19px">Set location</h2>
+    <input id="placeInput" type="text" placeholder="Enter place or address" style="width:100%;padding:14px;border-radius:10px;border:1px solid #40536c;background:#0c1420;color:white;font-size:16px">
+    <div style="display:flex;gap:10px;margin-top:14px">
+      <button type="button" class="action" style="flex:1" onclick="closePlaceDialog()">Cancel</button>
+      <button type="button" class="wide" style="flex:1" onclick="savePlaceDialog()">Save</button>
+    </div>
+  </div>
+</div>
 <script>
 const $=id=>document.getElementById(id);
 function tick(){const d=new Date();$('clock').textContent=d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',hour12:false});$('date').textContent=d.toLocaleDateString([], {weekday:'long',day:'numeric',month:'long'});}tick();setInterval(tick,1000);
-function openSpotify(){window.open('https://open.spotify.com/','_blank');}
-function openMaps(kind){let url;if(kind==='petrol')url='https://www.google.com/maps/search/?api=1&query=petrol+pump+near+me';else{const q=prompt('Where would you like to go?');if(!q)return;url='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(q)+'&travelmode=driving';}window.open(url,'_blank');}
-function setPlace(kind){const old=localStorage.getItem('driveos_'+kind)||'';const v=prompt('Enter a Google Maps search address or place name for '+kind+'.',old);if(v===null)return;localStorage.setItem('driveos_'+kind,v.trim());updatePlaces();}
+let pendingPlaceKind=null;
+function navigateTo(url){window.location.href=url;}
+function openSpotify(){navigateTo('https://open.spotify.com/');}
+function openMaps(kind){let url;if(kind==='petrol')url='https://www.google.com/maps/search/?api=1&query=petrol+pumps+near+me';else{openDestinationDialog();return;}navigateTo(url);}
+function openDestinationDialog(){pendingPlaceKind='destination';$('dialogTitle').textContent='Search destination';$('placeInput').value='';$('placeDialog').style.display='flex';$('placeInput').focus();}
+function savePlaceDialog(){const v=$('placeInput').value.trim();if(!v){$('placeInput').focus();return;}if(pendingPlaceKind==='destination'){navigateTo('https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(v)+'&travelmode=driving');return;}localStorage.setItem('driveos_'+pendingPlaceKind,v);closePlaceDialog();updatePlaces();}
+function openPlaceDialog(kind){pendingPlaceKind=kind;$('dialogTitle').textContent='Set '+kind.toUpperCase()+' location';$('placeInput').value=localStorage.getItem('driveos_'+kind)||'';$('placeDialog').style.display='flex';$('placeInput').focus();}
+function closePlaceDialog(){$('placeDialog').style.display='none';pendingPlaceKind=null;}
+function savePlaceDialog(){const v=$('placeInput').value.trim();if(!v){$('placeInput').focus();return;}localStorage.setItem('driveos_'+pendingPlaceKind,v);closePlaceDialog();updatePlaces();}
+function setPlace(kind){openPlaceDialog(kind);}
 function updatePlaces(){const h=localStorage.getItem('driveos_home'),w=localStorage.getItem('driveos_work');$('navStatus').textContent='Home: '+(h||'not set')+' · Work: '+(w||'not set');}
-function goSaved(kind){const q=localStorage.getItem('driveos_'+kind);if(!q){setPlace(kind);return;}window.open('https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(q)+'&travelmode=driving','_blank');}updatePlaces();
-function refreshWeather(){if(!navigator.geolocation){$('weatherText').textContent='Location unavailable';return;}$('weatherText').textContent='Getting local weather…';navigator.geolocation.getCurrentPosition(async p=>{try{const {latitude:lat,longitude:lon}=p.coords;const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code&timezone=auto`);const j=await r.json();$('temp').textContent=Math.round(j.current.temperature_2m)+'°';const codes={0:'Clear sky',1:'Mostly clear',2:'Partly cloudy',3:'Overcast',45:'Fog',48:'Fog',51:'Drizzle',61:'Rain',63:'Rain',65:'Heavy rain',71:'Snow',80:'Showers',95:'Thunderstorm'};$('weatherText').textContent=codes[j.current.weather_code]||'Current conditions';},e=>$('weatherText').textContent='Weather unavailable');},e=>$('weatherText').textContent='Allow location for weather',{enableHighAccuracy:false,timeout:10000});}
+function goSaved(kind){const q=localStorage.getItem('driveos_'+kind);if(!q){setPlace(kind);return;}navigateTo('https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(q)+'&travelmode=driving');}updatePlaces();
+function refreshWeather(){
+  if(!navigator.geolocation){$('weatherText').textContent='Location unavailable';return;}
+  $('weatherText').textContent='Getting local weather…';
+  navigator.geolocation.getCurrentPosition(async p=>{
+    try{
+      const {latitude:lat,longitude:lon}=p.coords;
+      const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code&timezone=auto`);
+      if(!r.ok) throw new Error('Weather request failed');
+      const j=await r.json();
+      $('temp').textContent=Math.round(j.current.temperature_2m)+'°';
+      const codes={0:'Clear sky',1:'Mostly clear',2:'Partly cloudy',3:'Overcast',45:'Fog',48:'Fog',51:'Drizzle',61:'Rain',63:'Rain',65:'Heavy rain',71:'Snow',80:'Showers',95:'Thunderstorm'};
+      $('weatherText').textContent=codes[j.current.weather_code]||'Current conditions';
+    }catch(err){$('weatherText').textContent='Weather service unavailable';}
+  },e=>{$('weatherText').textContent='Location blocked or unavailable';},{enableHighAccuracy:false,timeout:10000});
+}
 if(navigator.geolocation){navigator.geolocation.watchPosition(p=>{$('gps').textContent='ON';$('gpsHint').textContent='Location available';const s=p.coords.speed;$('speed').textContent=s==null?'0':Math.round(s*3.6);},e=>{$('gps').textContent='OFF';$('gpsHint').textContent='Location permission needed';},{enableHighAccuracy:true,maximumAge:3000,timeout:10000});}
 if(navigator.getBattery){navigator.getBattery().then(b=>{function draw(){$('battery').textContent=Math.round(b.level*100)+'%';}draw();b.addEventListener('levelchange',draw);}).catch(()=>{$('battery').textContent='N/A';});}else $('battery').textContent='N/A';
-refreshWeather();
+$('weatherText').textContent='Tap Refresh Weather';
 </script></body></html>
