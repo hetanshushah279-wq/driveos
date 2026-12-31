@@ -1,64 +1,94 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090d14"><title>DriveOS</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080d15">
+<title>DriveOS</title>
 <style>
-:root{color-scheme:dark;--bg:#090d14;--panel:#121a27;--panel2:#182436;--muted:#9aa9bd;--text:#f4f7fb;--accent:#69a9ff;--line:#263449}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -20%,#1c2c43 0,var(--bg) 48%);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom)}button{font:inherit;color:inherit;border:0;cursor:pointer}.app{max-width:1100px;margin:auto;padding:16px 0 24px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.brand{font-size:20px;font-weight:800;letter-spacing:2px}.sub{font-size:11px;color:var(--muted);letter-spacing:1.5px;margin-top:3px}.pill{border:1px solid var(--line);background:#111b29;border-radius:99px;padding:8px 12px;color:#b8c7da;font-size:12px}.hero{display:flex;align-items:end;justify-content:space-between;margin:8px 2px 16px}.time{font-size:clamp(42px,8vw,68px);font-weight:650;letter-spacing:-3px;line-height:1}.date{color:var(--muted);margin-top:7px;font-size:14px}.weather{text-align:right}.temp{font-size:28px;font-weight:650}.weather small{display:block;color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}.panel{background:linear-gradient(145deg,#162234,var(--panel));border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 12px 30px #0003;min-width:0}.heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.heading strong{font-size:15px;letter-spacing:.3px}.eyebrow{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:1.3px}.map-art{height:210px;border-radius:15px;background:linear-gradient(135deg,#20334a,#172638);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;margin-bottom:14px}.map-art:before,.map-art:after{content:"";position:absolute;width:150%;height:2px;background:#6c8aa455;transform:rotate(-24deg)}.map-art:after{transform:rotate(32deg);width:120%}.map-pin{z-index:1;background:#69a9ff;color:#07111e;width:48px;height:48px;border-radius:50% 50% 50% 8px;transform:rotate(-45deg);display:grid;place-items:center;box-shadow:0 5px 22px #0008}.map-pin span{transform:rotate(45deg);font-size:22px}.actions{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.action{background:#23344a;border:1px solid #344a64;border-radius:12px;padding:13px 10px;text-align:center;font-size:13px;font-weight:600;min-height:48px}.action:active{background:#304967}.music-art{height:145px;border-radius:15px;background:linear-gradient(135deg,#283d58,#172537);display:grid;place-items:center;font-size:48px;margin-bottom:13px}.track{font-weight:650;font-size:17px}.artist{color:var(--muted);font-size:13px;margin-top:4px}.music-note{font-size:12px;color:#b9c7d8;line-height:1.5;margin:14px 0}.wide{width:100%;background:#2b75ce;border-radius:12px;padding:14px;font-weight:700}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.stat{background:#101a28;border:1px solid var(--line);border-radius:14px;padding:13px}.stat b{display:block;font-size:23px;margin-top:7px}.stat small{color:var(--muted);font-size:11px}.bottom{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.bottom .action{padding:15px 8px}.foot{text-align:center;color:#718198;font-size:11px;margin-top:17px;line-height:1.5}.status{font-size:12px;color:#a9bad0;margin-top:9px;min-height:18px}
-@media(max-width:680px){.grid{grid-template-columns:1fr}.map-art{height:170px}.stats{grid-template-columns:repeat(3,1fr)}}
-</style></head>
-<body><main class="app">
-<header class="top"><div><div class="brand">DRIVEOS</div><div class="sub">YOUR DRIVE. YOUR DASHBOARD.</div></div><div class="pill" id="connection">● READY</div></header>
-<section class="hero"><div><div class="time" id="clock">--:--</div><div class="date" id="date">Loading date…</div></div><div class="weather"><div class="temp" id="temp">--°</div><small id="weatherText">Weather loading</small></div></section>
-<section class="grid">
-<div class="panel"><div class="heading"><strong>Navigation</strong><span class="eyebrow">MAPS & PLACES</span></div><div class="map-art"><div class="map-pin"><span>⌖</span></div></div><div class="actions"><button class="action" onclick="openMaps('destination')">⌕ &nbsp;Search destination</button><button class="action" onclick="goSaved('home')">⌂ &nbsp;Go Home</button><button class="action" onclick="goSaved('work')">▣ &nbsp;Go to Work</button><button class="action" onclick="openMaps('petrol')">⛽ &nbsp;Petrol pumps</button></div><div class="status" id="navStatus">Set Home and Work once to enable shortcuts.</div></div>
-<div class="panel"><div class="heading"><strong>Music</strong><span class="eyebrow">SPOTIFY</span></div><div class="music-art">♫</div><div class="track">Ready when you are</div><div class="artist">Open Spotify to choose your music</div><p class="music-note">This first prototype launches Spotify. Full in-dashboard playback controls need Spotify authentication and a supported playback integration, which we'll add in a later phase.</p><button class="wide" onclick="openSpotify()">OPEN SPOTIFY ↗</button></div>
+:root{color-scheme:dark;--bg:#080d15;--panel:#111b29;--panel2:#172538;--line:#26394f;--text:#f4f7fb;--muted:#9aabc0;--blue:#68aaff;--cyan:#63d5d0;--radius:22px}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 45% -20%,#1e3853 0,transparent 48%),var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 18px env(safe-area-inset-bottom)}
+button,input{font:inherit}button{cursor:pointer;color:inherit}.shell{max-width:1260px;margin:auto;padding:22px 0 30px}.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#7dc0ff,#3678c9);display:grid;place-items:center;color:#071321;font-size:23px;font-weight:900;box-shadow:0 8px 28px #438bd844}.brandname{font-size:19px;font-weight:850;letter-spacing:2px}.tagline{font-size:10px;color:var(--muted);letter-spacing:1.8px}.status{padding:9px 13px;border:1px solid var(--line);border-radius:99px;color:#b9c8d9;background:#101a27;font-size:11px;letter-spacing:1px}.hero{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:22px}.time{font-size:clamp(48px,7vw,78px);font-weight:720;letter-spacing:-4px;line-height:.95;font-variant-numeric:tabular-nums}.date{color:var(--muted);margin-top:10px;font-size:14px}.weatherbox{display:flex;align-items:center;gap:12px;padding:13px 16px;background:#111d2b;border:1px solid var(--line);border-radius:17px;min-width:175px}.weathericon{font-size:25px}.temp{font-size:23px;font-weight:700}.weatherdesc{font-size:11px;color:var(--muted)}.layout{display:grid;grid-template-columns:1.12fr .88fr;gap:16px}.panel{background:linear-gradient(155deg,#172538,#101925 75%);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 16px 45px #0003;min-width:0}.panelhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.paneltitle{font-size:16px;font-weight:750}.eyebrow{font-size:10px;letter-spacing:1.5px;color:#91a5bd}.searchlabel{font-size:12px;color:var(--muted);margin-bottom:8px}.searchwrap{position:relative}.searchrow{display:flex;gap:9px}.searchinput{width:100%;min-width:0;background:#091321;border:1px solid #31465f;border-radius:13px;padding:14px 15px;color:var(--text);outline:none}.searchinput:focus{border-color:var(--blue);box-shadow:0 0 0 3px #68aaff20}.go{background:linear-gradient(135deg,#70b4ff,#397ed0);color:#061426;border-radius:13px;padding:0 19px;font-weight:800;white-space:nowrap}.suggestions{display:none;position:absolute;z-index:10;top:calc(100% + 6px);left:0;right:0;background:#0e1927;border:1px solid #344a64;border-radius:13px;overflow:hidden;box-shadow:0 18px 38px #0009;max-height:260px;overflow-y:auto}.suggestions.show{display:block}.suggestion{display:block;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid #223348;padding:12px 14px}.suggestion:last-child{border-bottom:0}.suggestion:active,.suggestion:hover{background:#1b2c41}.suggestion strong{display:block;font-size:13px}.suggestion small{display:block;color:var(--muted);font-size:11px;margin-top:2px}.searchhint{color:#8194aa;font-size:11px;margin:9px 2px 17px;min-height:16px}.quickgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.quick{background:#1a2a3e;border:1px solid #30455e;border-radius:14px;padding:13px 10px;text-align:left;min-height:74px}.quick:active{transform:scale(.98);background:#243a54}.qicon{font-size:20px;display:block;margin-bottom:5px}.quick b{font-size:12px}.quick small{display:block;color:#9aabc0;font-size:10px;margin-top:2px}.mapfoot{margin-top:17px;padding:13px 14px;background:#0c1724;border:1px solid #22354a;border-radius:14px;display:flex;align-items:center;justify-content:space-between;gap:12px}.mapfoot strong{font-size:12px}.mapfoot span{font-size:10px;color:var(--muted)}.musiccard{background:linear-gradient(145deg,#233c58,#142235);border:1px solid #34506d;border-radius:17px;padding:18px;display:flex;align-items:center;gap:15px}.album{width:88px;height:88px;flex:0 0 88px;border-radius:13px;background:linear-gradient(145deg,#6a9bc9,#233f60);display:grid;place-items:center;font-size:34px;box-shadow:0 8px 20px #0004}.track{font-weight:750;font-size:16px}.artist{color:#a9bad0;font-size:12px;margin-top:4px}.spotifybtn{margin-top:15px;width:100%;border:1px solid #2c8a60;background:#12613f;border-radius:13px;padding:13px;font-weight:750}.spotifybtn:active{background:#19764e}.note{font-size:11px;color:#90a2b8;margin-top:12px;line-height:1.55}.controls{display:flex;gap:9px;margin-top:12px}.control{flex:1;background:#1c2d42;border:1px solid #344b65;border-radius:12px;padding:12px 5px;font-size:12px;font-weight:650}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}.metric{background:#101a27;border:1px solid var(--line);border-radius:16px;padding:14px}.metriclabel{font-size:10px;color:#92a5bb;letter-spacing:1px}.metricvalue{font-size:25px;font-weight:750;margin-top:7px;font-variant-numeric:tabular-nums}.metricunit{font-size:10px;color:#92a5bb}.bottomline{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:17px;color:#71859d;font-size:10px}.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#e7f1ff;color:#0a1725;padding:11px 16px;border-radius:12px;font-size:12px;font-weight:650;transition:.2s;z-index:30;box-shadow:0 10px 30px #0006}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){body{padding-left:12px;padding-right:12px}.shell{padding-top:15px}.layout{grid-template-columns:1fr}.hero{align-items:center}.panel{padding:16px}.metrics{gap:8px}.metric{padding:11px}.metricvalue{font-size:21px}}
+@media(max-width:390px){.quickgrid{grid-template-columns:repeat(2,1fr)}.weatherbox{min-width:0;padding:10px}.weatherdesc{max-width:75px}.time{font-size:48px}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="topbar">
+ <div class="brand"><div class="logo">D</div><div><div class="brandname">DRIVEOS</div><div class="tagline">YOUR DRIVE. YOUR DASHBOARD.</div></div></div>
+ <div class="status" id="status">● SYSTEM READY</div>
+</header>
+<section class="hero">
+ <div><div class="time" id="clock">--:--</div><div class="date" id="date">Loading date…</div></div>
+ <button class="weatherbox" id="weatherButton" type="button" aria-label="Refresh weather"><span class="weathericon" id="weatherIcon">☁</span><span><span class="temp" id="temp">--°</span><span class="weatherdesc" id="weatherText">Tap to update weather</span></span></button>
 </section>
-<section class="stats"><div class="stat"><small>GPS SPEED</small><b id="speed">--</b><small>km/h</small></div><div class="stat"><small>GPS STATUS</small><b id="gps">OFF</b><small id="gpsHint">Allow location access</small></div><div class="stat"><small>DEVICE</small><b id="battery">--%</b><small>Battery level</small></div></section>
-<section class="bottom"><button class="action" onclick="setPlace('home')">＋ Set Home</button><button class="action" onclick="setPlace('work')">＋ Set Work</button><button class="action" onclick="refreshWeather()">↻ Refresh Weather</button></section>
-<div class="foot">DriveOS prototype · Keep the iPad mounted securely and use controls only when parked.</div>
-</main>
-<div id="placeDialog" style="display:none;position:fixed;inset:0;background:#000b;z-index:20;align-items:center;justify-content:center;padding:20px">
-  <div style="width:min(420px,100%);background:#172436;border:1px solid #344a64;border-radius:18px;padding:20px;box-shadow:0 20px 60px #0009">
-    <h2 id="dialogTitle" style="margin:0 0 12px;font-size:19px">Set location</h2>
-    <input id="placeInput" type="text" placeholder="Enter place or address" style="width:100%;padding:14px;border-radius:10px;border:1px solid #40536c;background:#0c1420;color:white;font-size:16px">
-    <div style="display:flex;gap:10px;margin-top:14px">
-      <button type="button" class="action" style="flex:1" onclick="closePlaceDialog()">Cancel</button>
-      <button type="button" class="wide" style="flex:1" onclick="savePlaceDialog()">Save</button>
-    </div>
+<section class="layout">
+ <section class="panel">
+  <div class="panelhead"><span class="paneltitle">Navigation</span><span class="eyebrow">GOOGLE MAPS</span></div>
+  <div class="searchlabel">Where do you want to go?</div>
+  <div class="searchwrap">
+   <div class="searchrow"><input class="searchinput" id="destination" type="search" autocomplete="off" placeholder="Search a place or address…" aria-label="Search destination"><button class="go" id="goButton" type="button">GO ↗</button></div>
+   <div class="suggestions" id="suggestions" role="listbox"></div>
   </div>
-</div>
+  <div class="searchhint" id="searchHint">Start typing to see place suggestions.</div>
+  <div class="quickgrid">
+   <button class="quick" id="homeButton" type="button"><span class="qicon">⌂</span><b>Go Home</b><small id="homeLabel">Set your address</small></button>
+   <button class="quick" id="workButton" type="button"><span class="qicon">▣</span><b>Go to Work</b><small id="workLabel">Set your address</small></button>
+   <button class="quick" id="petrolButton" type="button"><span class="qicon">⛽</span><b>Petrol pumps</b><small>Search nearby</small></button>
+  </div>
+  <div class="mapfoot"><div><strong>Navigation opens in Google Maps</strong><br><span>Choose a suggestion, then tap Go.</span></div><span>↗ MAPS</span></div>
+ </section>
+ <section class="panel">
+  <div class="panelhead"><span class="paneltitle">Now Playing</span><span class="eyebrow">SPOTIFY</span></div>
+  <div class="musiccard"><div class="album">♫</div><div><div class="track">Your music, your drive</div><div class="artist">Open Spotify to start listening</div></div></div>
+  <button class="spotifybtn" id="spotifyButton" type="button">OPEN SPOTIFY ↗</button>
+  <div class="note">This prototype opens Spotify. In-dashboard track details and playback controls are a separate integration and are not active yet.</div>
+  <div class="controls"><button class="control" id="prevButton" type="button">Ⅱ◀ Previous</button><button class="control" id="playButton" type="button">▶ Play / Pause</button><button class="control" id="nextButton" type="button">Next ▶Ⅱ</button></div>
+  <div class="note" id="musicHint">Playback buttons will be enabled after Spotify integration.</div>
+ </section>
+</section>
+<section class="metrics">
+ <div class="metric"><div class="metriclabel">GPS SPEED</div><div class="metricvalue" id="speed">--</div><div class="metricunit">KM/H</div></div>
+ <div class="metric"><div class="metriclabel">GPS STATUS</div><div class="metricvalue" id="gps">OFF</div><div class="metricunit" id="gpsHint">Location permission needed</div></div>
+ <div class="metric"><div class="metriclabel">BATTERY</div><div class="metricvalue" id="battery">--%</div><div class="metricunit">Device level if supported</div></div>
+</section>
+<div class="bottomline"><span>DRIVEOS · PERSONAL DASHBOARD</span><span>Park safely before interacting.</span></div>
+</main>
+<div class="toast" id="toast" role="status"></div>
 <script>
-const $=id=>document.getElementById(id);
-function tick(){const d=new Date();$('clock').textContent=d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',hour12:false});$('date').textContent=d.toLocaleDateString([], {weekday:'long',day:'numeric',month:'long'});}tick();setInterval(tick,1000);
-let pendingPlaceKind=null;
-function navigateTo(url){window.location.href=url;}
-function openSpotify(){navigateTo('https://open.spotify.com/');}
-function openMaps(kind){let url;if(kind==='petrol')url='https://www.google.com/maps/search/?api=1&query=petrol+pumps+near+me';else{openDestinationDialog();return;}navigateTo(url);}
-function openDestinationDialog(){pendingPlaceKind='destination';$('dialogTitle').textContent='Search destination';$('placeInput').value='';$('placeDialog').style.display='flex';$('placeInput').focus();}
-function savePlaceDialog(){const v=$('placeInput').value.trim();if(!v){$('placeInput').focus();return;}if(pendingPlaceKind==='destination'){navigateTo('https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(v)+'&travelmode=driving');return;}localStorage.setItem('driveos_'+pendingPlaceKind,v);closePlaceDialog();updatePlaces();}
-function openPlaceDialog(kind){pendingPlaceKind=kind;$('dialogTitle').textContent='Set '+kind.toUpperCase()+' location';$('placeInput').value=localStorage.getItem('driveos_'+kind)||'';$('placeDialog').style.display='flex';$('placeInput').focus();}
-function closePlaceDialog(){$('placeDialog').style.display='none';pendingPlaceKind=null;}
-function savePlaceDialog(){const v=$('placeInput').value.trim();if(!v){$('placeInput').focus();return;}localStorage.setItem('driveos_'+pendingPlaceKind,v);closePlaceDialog();updatePlaces();}
-function setPlace(kind){openPlaceDialog(kind);}
-function updatePlaces(){const h=localStorage.getItem('driveos_home'),w=localStorage.getItem('driveos_work');$('navStatus').textContent='Home: '+(h||'not set')+' · Work: '+(w||'not set');}
-function goSaved(kind){const q=localStorage.getItem('driveos_'+kind);if(!q){setPlace(kind);return;}navigateTo('https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(q)+'&travelmode=driving');}updatePlaces();
-function refreshWeather(){
-  if(!navigator.geolocation){$('weatherText').textContent='Location unavailable';return;}
-  $('weatherText').textContent='Getting local weather…';
-  navigator.geolocation.getCurrentPosition(async p=>{
-    try{
-      const {latitude:lat,longitude:lon}=p.coords;
-      const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code&timezone=auto`);
-      if(!r.ok) throw new Error('Weather request failed');
-      const j=await r.json();
-      $('temp').textContent=Math.round(j.current.temperature_2m)+'°';
-      const codes={0:'Clear sky',1:'Mostly clear',2:'Partly cloudy',3:'Overcast',45:'Fog',48:'Fog',51:'Drizzle',61:'Rain',63:'Rain',65:'Heavy rain',71:'Snow',80:'Showers',95:'Thunderstorm'};
-      $('weatherText').textContent=codes[j.current.weather_code]||'Current conditions';
-    }catch(err){$('weatherText').textContent='Weather service unavailable';}
-  },e=>{$('weatherText').textContent='Location blocked or unavailable';},{enableHighAccuracy:false,timeout:10000});
-}
-if(navigator.geolocation){navigator.geolocation.watchPosition(p=>{$('gps').textContent='ON';$('gpsHint').textContent='Location available';const s=p.coords.speed;$('speed').textContent=s==null?'0':Math.round(s*3.6);},e=>{$('gps').textContent='OFF';$('gpsHint').textContent='Location permission needed';},{enableHighAccuracy:true,maximumAge:3000,timeout:10000});}
-if(navigator.getBattery){navigator.getBattery().then(b=>{function draw(){$('battery').textContent=Math.round(b.level*100)+'%';}draw();b.addEventListener('levelchange',draw);}).catch(()=>{$('battery').textContent='N/A';});}else $('battery').textContent='N/A';
-$('weatherText').textContent='Tap Refresh Weather';
-</script></body></html>
+(function(){
+'use strict';
+const el=id=>document.getElementById(id);
+let selectedPlace=null, debounceTimer=null, searchSerial=0, toastTimer=null;
+function toast(message){const t=el('toast');t.textContent=message;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
+function tick(){const d=new Date();el('clock').textContent=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',hour12:false});el('date').textContent=d.toLocaleDateString([],{weekday:'long',day:'numeric',month:'long'});}
+tick();setInterval(tick,1000);
+function mapsDestination(query){const url='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(query)+'&travelmode=driving';window.open(url,'_blank','noopener');}
+function hideSuggestions(){el('suggestions').classList.remove('show');el('suggestions').innerHTML='';}
+function choosePlace(place){selectedPlace=place;el('destination').value=place.name;hideSuggestions();el('searchHint').textContent='Selected: '+place.name;}
+function renderSuggestions(items){const box=el('suggestions');box.innerHTML='';if(!items.length){box.innerHTML='<div class="suggestion"><strong>No places found</strong><small>Try a nearby landmark or a fuller address.</small></div>';box.classList.add('show');return;}
+items.forEach(p=>{const b=document.createElement('button');b.type='button';b.className='suggestion';b.setAttribute('role','option');const name=document.createElement('strong');name.textContent=p.name;const detail=document.createElement('small');detail.textContent=p.detail;b.append(name,detail);b.addEventListener('click',()=>choosePlace(p));box.appendChild(b);});box.classList.add('show');}
+async function searchPlaces(query,serial){el('searchHint').textContent='Searching places…';try{const url='https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(query)+'&count=7&language=en&format=json';const response=await fetch(url);if(!response.ok)throw new Error('Search service error');const data=await response.json();if(serial!==searchSerial)return;const results=(data.results||[]).map(p=>({name:p.name,detail:[p.admin1,p.country].filter(Boolean).join(', '),lat:p.latitude,lon:p.longitude}));renderSuggestions(results);el('searchHint').textContent=results.length?'Choose a suggestion to use it for navigation.':'No matching places. Try another search.';}catch(e){if(serial!==searchSerial)return;hideSuggestions();el('searchHint').textContent='Suggestions unavailable. You can still tap Go to search this text in Google Maps.';}}
+el('destination').addEventListener('input',e=>{const q=e.target.value.trim();selectedPlace=null;clearTimeout(debounceTimer);if(q.length<2){hideSuggestions();el('searchHint').textContent='Type at least 2 characters for suggestions.';return;}debounceTimer=setTimeout(()=>{searchSerial++;searchPlaces(q,searchSerial);},350);});
+el('destination').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();goDestination();}if(e.key==='Escape')hideSuggestions();});
+document.addEventListener('click',e=>{if(!e.target.closest('.searchwrap'))hideSuggestions();});
+function goDestination(){const q=selectedPlace?selectedPlace.name:el('destination').value.trim();if(!q){el('destination').focus();toast('Enter a destination first');return;}mapsDestination(q);}
+el('goButton').addEventListener('click',goDestination);
+function setSaved(kind){const current=localStorage.getItem('driveos_'+kind)||'';const value=prompt('Enter your '+kind+' address or place:',current);if(value===null)return;const clean=value.trim();if(!clean){toast('Address not saved');return;}localStorage.setItem('driveos_'+kind,clean);updateSaved();toast(kind.toUpperCase()+' saved');}
+function updateSaved(){const home=localStorage.getItem('driveos_home'),work=localStorage.getItem('driveos_work');el('homeLabel').textContent=home||'Tap to set address';el('workLabel').textContent=work||'Tap to set address';}
+function goSaved(kind){const value=localStorage.getItem('driveos_'+kind);if(!value){setSaved(kind);return;}mapsDestination(value);}
+el('homeButton').addEventListener('click',()=>goSaved('home'));el('workButton').addEventListener('click',()=>goSaved('work'));
+el('petrolButton').addEventListener('click',()=>window.open('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('petrol pumps near me'),'_blank','noopener'));
+el('spotifyButton').addEventListener('click',()=>window.open('https://open.spotify.com/','_blank','noopener'));
+['prevButton','playButton','nextButton'].forEach(id=>el(id).addEventListener('click',()=>toast('Spotify playback integration is not connected yet.')));
+updateSaved();
+function refreshWeather(){if(!navigator.geolocation){el('weatherText').textContent='GPS unavailable';return;}el('weatherText').textContent='Finding location…';navigator.geolocation.getCurrentPosition(async pos=>{try{const {latitude,longitude}=pos.coords;const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+latitude+'&longitude='+longitude+'&current=temperature_2m,weather_code&timezone=auto');if(!r.ok)throw new Error();const j=await r.json();el('temp').textContent=Math.round(j.current.temperature_2m)+'°';const code=j.current.weather_code;const labels={0:['☀','Clear sky'],1:['🌤','Mostly clear'],2:['⛅','Partly cloudy'],3:['☁','Overcast'],45:['🌫','Fog'],48:['🌫','Fog'],51:['🌦','Drizzle'],61:['🌧','Rain'],63:['🌧','Rain'],65:['🌧','Heavy rain'],71:['❄','Snow'],80:['🌦','Showers'],95:['⛈','Thunderstorm']};const v=labels[code]||['🌡','Current conditions'];el('weatherIcon').textContent=v[0];el('weatherText').textContent=v[1];}catch(e){el('weatherText').textContent='Weather service unavailable';}},()=>{el('weatherText').textContent='Allow location access';},{enableHighAccuracy:false,timeout:12000});}
+el('weatherButton').addEventListener('click',refreshWeather);
+if(navigator.geolocation){navigator.geolocation.watchPosition(p=>{el('gps').textContent='ON';el('gpsHint').textContent='Location available';const s=p.coords.speed;el('speed').textContent=s==null?'0':Math.round(s*3.6);},()=>{el('gps').textContent='OFF';el('gpsHint').textContent='Allow location access';},{enableHighAccuracy:true,maximumAge:4000,timeout:12000});}
+if(navigator.getBattery){navigator.getBattery().then(b=>{const draw=()=>el('battery').textContent=Math.round(b.level*100)+'%';draw();b.addEventListener('levelchange',draw);}).catch(()=>el('battery').textContent='N/A');}else el('battery').textContent='N/A';
+el('status').textContent='● SYSTEM READY';
+})();
+</script>
+</body>
+</html>
